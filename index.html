@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="author" content="Dervis Martínez" />
+    <title>4F: Día de la Dignidad Nacional — Reproductor y Escrito</title>
+    <link rel="icon" type="image/jpeg" href="/images/4F-LOGO.jpg" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Space+Mono:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="bg-light-background text-light-on-background font-body antialiased">
+    <div class="min-h-screen flex flex-col bg-light-surface">
+      <!-- Responsive Header (Compact on mobile, expanded on md+) -->
+      <header class="w-full border-b border-light-outline-variant bg-light-surface">
+        <div
+          class="max-w-5xl mx-auto px-gutter-md py-gutter-sm md:px-page-margin md:py-gutter-md flex items-center justify-between gap-gutter-sm md:gap-gutter-md"
+        >
+          <a href="#top" class="flex items-center gap-gutter-sm">
+            <img
+              data-emblem-img
+              src="/images/4F-LOGO.jpg"
+              alt="Logo 4F de Venezuela"
+              class="w-9 h-9 md:w-10 md:h-10 object-contain rounded-sm border border-light-outline-variant bg-white p-0.5"
+            />
+            <div class="flex flex-col">
+              <span
+                data-design-text-token="title-md"
+                class="font-title text-title-md text-light-on-surface leading-tight md:leading-none"
+              >
+                4F Venezuela
+              </span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary">
+                <span class="md:hidden">Archivo Histórico</span>
+                <span class="hidden md:inline">Archivo Audiovisual</span>
+              </span>
+            </div>
+          </a>
+
+          <div class="flex items-center gap-gutter-sm">
+            <button
+              id="btn-share-top"
+              data-component-id="button-with-icon"
+              data-component-type="button"
+              data-component-variant="with-icon"
+              type="button"
+              aria-label="Compartir video y escrito"
+              class="inline-flex items-center justify-center w-9 h-9 rounded-full sm:w-auto sm:h-auto sm:gap-2 sm:px-4 sm:py-2 sm:rounded-DEFAULT bg-light-surface-container-low text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container transition-colors duration-state-change ease-state-change font-label focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-secondary"
+            >
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">share</span>
+              <span data-design-text-token="label-lg" class="hidden sm:inline">Compartir</span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Content: Edge-to-Edge Video on Mobile, Centered Editorial Container on Desktop -->
+      <main
+        id="top"
+        class="flex-1 w-full max-w-5xl mx-auto md:px-page-margin md:py-gutter-xl flex flex-col gap-gutter-lg md:gap-section"
+      >
+        <!-- Section 1: Responsive Video Player -->
+        <section aria-label="Reproductor de video" class="flex flex-col gap-gutter-md">
+          <div
+            id="player-container"
+            class="relative w-full aspect-video bg-player-surface md:rounded-lg overflow-hidden border-b md:border border-light-outline-variant group"
+          >
+            <!-- HTML5 Video -->
+            <video
+              id="media-video"
+              class="hidden w-full h-full object-contain bg-brand-black cursor-pointer"
+              playsinline
+              preload="metadata"
+            ></video>
+
+            <!-- Video Poster Visual Fallback -->
+            <img
+              id="media-poster"
+              src="https://lh3.googleusercontent.com/aida/ALJJyrCwOqVKBDKoOCTGqEfEA0Lb1-HeF46k8UTYMpnvUTubPJivZdeKViEkaoAyNSWaigUWDY0JhWLCSc6N6bREwFUs4F57FpWMziAFuLUIkFKq8Qht4zkuVhtPXFrP_Y1WGtIrZ2dUNyOkvAkv7lRmpnxXrgKe7z_vZ567sd19iBC8xZ_RlYFpdQJ6WLKjZ84cSL2OwuCOxq-9vcGee-IJcGGxeGr-Xt7Nbvcm1GulW-MMonskJ7s5_TJ38w"
+              alt="Escena documental 4F Día de la Dignidad Nacional"
+              class="w-full h-full object-cover opacity-80"
+            />
+
+            <!-- Scrim for control legibility -->
+            <div
+              data-player-overlay
+              class="absolute inset-0 bg-gradient-to-t from-brand-black/95 via-brand-black/30 md:via-brand-black/25 to-brand-black/40 pointer-events-none transition-opacity duration-surface-enter"
+            ></div>
+
+            <!-- Top Bar inside Player (Desktop / Tablet) -->
+            <div
+              data-player-overlay
+              class="hidden sm:flex absolute top-0 inset-x-0 p-gutter-md items-center justify-between gap-gutter-md transition-opacity duration-surface-enter"
+            >
+              <div
+                class="inline-flex items-center gap-gutter-sm bg-player-surface/80 px-3 py-1.5 rounded-full border border-on-player-surface/15"
+              >
+                <span class="w-2 h-2 rounded-full bg-brand-red"></span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-player-surface">
+                  4F · Documento Histórico
+                </span>
+              </div>
+
+              <div class="flex items-center gap-gutter-sm">
+                <button
+                  type="button"
+                  aria-label="Copiar enlace del video"
+                  id="btn-player-copy"
+                  class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-player-surface/80 text-on-player-surface hover:bg-brand-red transition-colors duration-state-change ease-state-change"
+                >
+                  <span class="material-symbols-outlined text-title-md">link</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Center Play / Pause & Skip Controls -->
+            <div
+              data-player-overlay
+              class="absolute inset-0 flex items-center justify-center gap-gutter-lg md:gap-gutter-xl pointer-events-none transition-opacity duration-surface-enter"
+            >
+              <button
+                id="btn-rewind"
+                type="button"
+                aria-label="Retroceder 10 segundos"
+                class="pointer-events-auto inline-flex items-center justify-center w-10 h-10 md:w-11 md:h-11 rounded-full bg-player-surface/80 text-on-player-surface hover:bg-player-surface-elevated transition-colors duration-state-change ease-state-change"
+              >
+                <span class="material-symbols-outlined text-title-lg md:text-headline-md">replay_10</span>
+              </button>
+
+              <button
+                id="btn-center-play"
+                type="button"
+                aria-label="Reproducir o pausar video"
+                class="pointer-events-auto inline-flex items-center justify-center w-14 h-14 md:w-16 md:h-16 rounded-full bg-brand-red text-on-player-surface hover:bg-light-primary transition-colors duration-state-change ease-state-change shadow-lg"
+              >
+                <span
+                  id="icon-center-play"
+                  class="material-symbols-outlined text-headline-md md:text-display-lg-mobile icon-filled"
+                >
+                  play_arrow
+                </span>
+              </button>
+
+              <button
+                id="btn-forward"
+                type="button"
+                aria-label="Adelantar 10 segundos"
+                class="pointer-events-auto inline-flex items-center justify-center w-10 h-10 md:w-11 md:h-11 rounded-full bg-player-surface/80 text-on-player-surface hover:bg-player-surface-elevated transition-colors duration-state-change ease-state-change"
+              >
+                <span class="material-symbols-outlined text-title-lg md:text-headline-md">forward_10</span>
+              </button>
+            </div>
+
+            <!-- Preview Subtitle Overlay -->
+            <div
+              id="caption-overlay"
+              class="hidden absolute bottom-14 md:bottom-20 inset-x-0 px-gutter-md md:px-gutter-lg flex justify-center pointer-events-none"
+            >
+              <p
+                id="caption-text"
+                class="max-w-xl text-center bg-brand-black/85 text-on-player-surface font-body text-label-sm md:text-label-lg px-3 py-1.5 rounded-sm border border-on-player-surface/15"
+              ></p>
+            </div>
+
+            <!-- Bottom Player Controls Bar -->
+            <div
+              data-player-overlay
+              class="absolute bottom-0 inset-x-0 px-gutter-md pb-gutter-sm md:p-gutter-md flex flex-col gap-gutter-xs md:gap-gutter-sm transition-opacity duration-surface-enter"
+            >
+              <!-- Interactive Progress Bar (expanded touch target, 6px visual track) -->
+              <div
+                id="progress-track"
+                role="slider"
+                aria-label="Progreso del video"
+                aria-valuemin="0"
+                aria-valuemax="92"
+                aria-valuenow="0"
+                tabindex="0"
+                class="w-full py-2 -my-2 cursor-pointer flex items-center"
+              >
+                <div class="w-full h-1.5 bg-on-player-surface/25 rounded-full relative flex items-center">
+                  <div id="progress-fill" class="h-full bg-brand-red rounded-full relative" style="width: 0%">
+                    <span
+                      class="absolute right-0 top-1/2 -translate-y-1/2 translate-x-1/2 w-3 h-3 md:w-3.5 md:h-3.5 rounded-full bg-on-player-surface border-2 border-brand-red"
+                    ></span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Controls Row -->
+              <div class="flex items-center justify-between gap-gutter-sm md:gap-gutter-md">
+                <div class="flex items-center gap-gutter-sm">
+                  <button
+                    id="btn-bar-play"
+                    data-component-id="button-icon"
+                    data-component-type="button"
+                    data-component-variant="icon"
+                    type="button"
+                    aria-label="Reproducir o pausar video"
+                    class="hidden sm:inline-flex items-center justify-center w-9 h-9 rounded-full bg-player-surface-elevated text-on-player-surface hover:bg-brand-red transition-colors duration-state-change ease-state-change"
+                  >
+                    <span id="icon-bar-play" class="material-symbols-outlined text-title-lg icon-filled">
+                      play_arrow
+                    </span>
+                  </button>
+
+                  <button
+                    id="btn-bar-mute"
+                    type="button"
+                    aria-label="Silenciar o activar sonido"
+                    class="hidden sm:inline-flex items-center justify-center w-9 h-9 rounded-full text-on-player-surface hover:bg-player-surface-elevated transition-colors duration-state-change ease-state-change"
+                  >
+                    <span id="icon-bar-mute" class="material-symbols-outlined text-title-lg">volume_up</span>
+                  </button>
+
+                  <span
+                    id="time-display"
+                    data-design-text-token="mono-sm"
+                    class="font-mono text-mono-sm text-on-player-surface tabular-nums sm:px-2"
+                  >
+                    00:00 / 01:32
+                  </span>
+                </div>
+
+                <div class="flex items-center gap-gutter-sm">
+                  <button
+                    id="btn-cc"
+                    type="button"
+                    aria-label="Alternar subtítulos"
+                    aria-pressed="true"
+                    class="inline-flex items-center justify-center px-2 py-0.5 md:px-2.5 md:py-1 rounded-sm bg-brand-red text-on-player-surface font-mono text-mono-sm transition-colors duration-state-change ease-state-change"
+                  >
+                    CC
+                  </button>
+
+                  <button
+                    id="btn-speed"
+                    type="button"
+                    aria-label="Cambiar velocidad de reproducción"
+                    class="inline-flex items-center justify-center px-2 py-0.5 md:px-2.5 md:py-1 rounded-sm bg-player-surface-elevated text-on-player-surface hover:bg-brand-red font-mono text-mono-sm tabular-nums transition-colors duration-state-change ease-state-change"
+                  >
+                    1X
+                  </button>
+
+                  <button
+                    id="btn-fullscreen"
+                    type="button"
+                    aria-label="Pantalla completa"
+                    class="inline-flex items-center justify-center w-7 h-7 sm:w-9 sm:h-9 rounded-full text-on-player-surface hover:bg-player-surface-elevated transition-colors duration-state-change ease-state-change"
+                  >
+                    <span id="icon-fullscreen" class="material-symbols-outlined text-title-md sm:text-title-lg">
+                      fullscreen
+                    </span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quick Chapter Jump Strip below player -->
+          <div
+            class="px-gutter-md md:px-gutter-sm flex flex-col sm:flex-row sm:flex-wrap sm:items-center sm:justify-between gap-gutter-sm md:gap-gutter-md"
+          >
+            <div class="flex items-center gap-gutter-sm overflow-x-auto no-scrollbar pb-gutter-xs sm:pb-0 sm:flex-wrap">
+              <span
+                data-design-text-token="label-sm"
+                class="hidden sm:inline font-label text-label-sm text-light-on-surface-variant"
+              >
+                Momentos clave:
+              </span>
+              <button
+                type="button"
+                data-seek="0"
+                class="seek-btn shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 sm:py-1 rounded-full bg-light-surface-container-low hover:bg-light-surface-container border border-light-outline-variant font-mono text-mono-sm text-light-on-surface tabular-nums transition-colors duration-state-change"
+              >
+                <span class="w-1.5 h-1.5 rounded-full bg-brand-red"></span>00:00 Inicio
+              </button>
+              <button
+                type="button"
+                data-seek="30"
+                class="seek-btn shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 sm:py-1 rounded-full bg-light-surface-container-low hover:bg-light-surface-container border border-light-outline-variant font-mono text-mono-sm text-light-on-surface tabular-nums transition-colors duration-state-change"
+              >
+                <span class="w-1.5 h-1.5 rounded-full bg-brand-red"></span>00:30 Desarrollo
+              </button>
+              <button
+                type="button"
+                data-seek="60"
+                class="seek-btn shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 sm:py-1 rounded-full bg-light-surface-container-low hover:bg-light-surface-container border border-light-outline-variant font-mono text-mono-sm text-light-on-surface tabular-nums transition-colors duration-state-change"
+              >
+                <span class="w-1.5 h-1.5 rounded-full bg-brand-red"></span>01:00 Cierre
+              </button>
+            </div>
+            <span
+              id="copy-feedback"
+              data-design-text-token="label-sm"
+              class="font-label text-label-sm text-light-primary hidden"
+              role="status"
+              aria-live="polite"
+            >
+              Enlace copiado
+            </span>
+          </div>
+        </section>
+
+        <!-- Section 2: Written Article Below ("El Escrito") -->
+        <article
+          aria-label="Escrito completo"
+          class="px-gutter-md pb-gutter-lg md:px-0 md:pb-0 max-w-prose mx-auto w-full flex flex-col gap-gutter-md md:gap-gutter-lg md:pt-gutter-md md:border-t md:border-light-outline-variant"
+        >
+          <header class="flex flex-col gap-gutter-xs md:gap-gutter-sm">
+            <span
+              data-component-id="typography-label"
+              data-component-type="typography"
+              data-component-variant="label"
+              data-design-text-token="label-sm"
+              class="font-label text-label-sm uppercase text-light-primary"
+            >
+              <span class="md:hidden">4 de febrero de 1992 · Escrito</span>
+              <span class="hidden md:inline">4 de febrero de 1992 · Escrito conmemorativo</span>
+            </span>
+
+            <h1
+              data-component-id="typography-display"
+              data-component-type="typography"
+              data-component-variant="display"
+              data-design-text-token="display-lg"
+              class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface text-balance"
+            >
+              4F: Día de la Dignidad Nacional
+            </h1>
+          </header>
+
+          <!-- Body Copy -->
+          <div class="flex flex-col gap-gutter-md">
+            <p
+              data-component-id="typography-body"
+              data-component-type="typography"
+              data-component-variant="body"
+              data-design-text-token="body-lg"
+              class="font-body text-body-md md:text-body-lg text-light-on-surface text-pretty"
+            >
+              El 4 de febrero de 1992 ocurrió una rebelión militar liderada por el Teniente Coronel Hugo Rafael Chávez
+              Frías y el Movimiento Bolivariano Revolucionario 200 (MBR-200), en respuesta a la grave crisis económica y
+              social que atravesaba el país durante el gobierno de Carlos Andrés Pérez.
+            </p>
+
+            <p
+              data-design-text-token="body-lg"
+              class="font-body text-body-md md:text-body-lg text-light-on-surface text-pretty"
+            >
+              Inspirados en el "Árbol de las Tres Raíces" (Simón Bolívar, Simón Rodríguez y Ezequiel Zamora), los
+              oficiales ejecutaron la Operación Zamora durante la madrugada, sublevando diversos batallones para tomar
+              puntos estratégicos en Caracas —como el Palacio de Miraflores, La Casona y sedes militares—, así como en
+              Aragua, Carabobo y Zulia.
+            </p>
+
+            <p
+              data-design-text-token="body-lg"
+              class="font-body text-body-md md:text-body-lg text-light-on-surface text-pretty"
+            >
+              Sin embargo, fallos de coordinación, demoras en los desplazamientos y la resistencia de fuerzas leales al
+              gobierno impidieron consolidar el control en la capital.
+            </p>
+
+            <p
+              data-design-text-token="body-lg"
+              class="font-body text-body-md md:text-body-lg text-light-on-surface text-pretty"
+            >
+              Para evitar más derramamiento de sangre, el Teniente Coronel Hugo Chávez aceptó dirigirse al país por
+              televisión para llamar a sus compañeros a deponer las armas.
+            </p>
+          </div>
+
+          <!-- Editorial Context Card -->
+          <article
+            data-component-id="card-elevated"
+            data-component-type="card"
+            data-component-variant="elevated"
+            class="bg-light-surface-container-low border border-light-outline-variant rounded-md p-gutter-md md:p-gutter-lg flex flex-col gap-gutter-xs md:gap-gutter-sm"
+          >
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">
+                Alocución televisiva: «Por ahora»
+              </h3>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary tabular-nums">
+                4F · 1992
+              </span>
+            </header>
+            <div>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                En esa histórica alocución asumió la plena responsabilidad del movimiento y pronunció su célebre "Por
+                ahora", señalando que los objetivos no se habían alcanzado en ese momento.
+              </p>
+            </div>
+          </article>
+
+          <div class="flex flex-col gap-gutter-md">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">
+              Consecuencias e impacto político
+            </h2>
+
+            <p
+              data-design-text-token="body-lg"
+              class="font-body text-body-md md:text-body-lg text-light-on-surface text-pretty"
+            >
+              Tras los hechos, el Teniente Coronel Hugo Rafael Chávez Frías y otros oficiales fueron encarcelados, y
+              meses después, el 27 de noviembre de 1992, se produjo una segunda insurrección.
+            </p>
+
+            <p
+              data-design-text-token="body-lg"
+              class="font-body text-body-md md:text-body-lg text-light-on-surface text-pretty"
+            >
+              En 1994, el presidente Rafael Caldera otorgó el sobreseimiento a los implicados.
+            </p>
+
+            <p
+              data-design-text-token="body-lg"
+              class="font-body text-body-md md:text-body-lg text-light-on-surface text-pretty"
+            >
+              Aquella breve aparición televisiva proyectó el liderazgo del Teniente Coronel de Hugo Rafael Chávez Frías
+              a nivel nacional, gestando el movimiento político que lo llevaría a ganar las elecciones presidenciales de
+              1998, dando inicio a la Revolución Bolivariana, a la conmemoración del Día de la Dignidad Nacional y a la
+              Unión Cívico-Militar.
+            </p>
+          </div>
+
+          <!-- Bottom Action Bar -->
+          <div
+            class="pt-gutter-sm md:pt-gutter-md md:border-t md:border-light-outline-variant flex flex-col sm:flex-row sm:items-center sm:justify-between gap-gutter-md"
+          >
+            <button
+              id="btn-replay-bottom"
+              data-component-id="button-primary"
+              data-component-type="button"
+              data-component-variant="primary"
+              type="button"
+              class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-light-primary text-light-on-primary hover:bg-brand-red transition-colors duration-state-change ease-state-change px-5 py-3 sm:py-2.5 rounded-DEFAULT font-label focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary"
+            >
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">play_arrow</span>
+              <span data-design-text-token="label-lg">Volver a ver el video</span>
+            </button>
+
+            <span
+              data-design-text-token="label-sm"
+              class="hidden sm:inline font-label text-label-sm text-light-outline"
+            >
+              4F · Día de la Dignidad Nacional
+            </span>
+          </div>
+        </article>
+      </main>
+
+      <!-- Responsive Footer -->
+      <footer class="w-full border-t border-light-outline-variant bg-light-surface-container-low md:mt-section">
+        <div
+          class="max-w-5xl mx-auto px-gutter-md py-gutter-md md:px-page-margin md:py-gutter-lg flex flex-col gap-gutter-sm"
+        >
+          <div class="flex items-center justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-sm">
+              <img
+                data-emblem-img
+                src="/images/4F-LOGO.jpg"
+                alt="Logo 4F"
+                class="hidden sm:block w-7 h-7 object-contain rounded-sm bg-white p-0.5 border border-light-outline-variant"
+              />
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">
+                4F de Venezuela<span class="hidden sm:inline"> · Archivo Histórico</span>
+              </span>
+            </div>
+            <span
+              data-design-text-token="mono-sm"
+              class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums"
+            >
+              1992 — 2026
+            </span>
+          </div>
+
+          <div
+            class="border-t border-light-outline-variant/60 pt-gutter-sm flex flex-col sm:flex-row sm:items-center sm:justify-between gap-gutter-xs"
+          >
+            <span class="font-label text-label-sm text-light-outline">
+              Secretaría de Gobierno del Estado Carabobo
+            </span>
+            <span class="font-mono text-mono-sm text-light-outline">
+              Desarrollado por
+              <a
+                href="https://github.com/DervisMartinez"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change underline decoration-light-outline-variant underline-offset-2"
+              >
+                Dervis Martínez
+              </a>
+            </span>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <script type="module" src="/src/js/main.js"></script>
+  </body>
+</html>

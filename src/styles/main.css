@@ -1,0 +1,48 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+.material-symbols-outlined,
+.material-symbols-rounded,
+.material-symbols-sharp,
+.material-icons {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+}
+
+.icon-filled {
+  font-variation-settings: 'FILL' 1;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.controls-hidden [data-player-overlay] {
+  opacity: 0;
+}
+
+.controls-hidden [data-player-overlay],
+.controls-hidden [data-player-overlay] * {
+  pointer-events: none !important;
+}
+
+/* Fullscreen support for the custom player wrapper */
+#player-container:fullscreen {
+  border-radius: 0;
+  border-width: 0;
+  width: 100vw;
+  height: 100vh;
+}
