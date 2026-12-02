@@ -15,22 +15,30 @@ function getDemoCaption(chapters, currentSeconds) {
   return activeCaption;
 }
 
-async function copyShareUrl() {
-  const url = window.location.href;
+async function copyShareUrl(url = window.location.href) {
   if (navigator.clipboard && window.isSecureContext) {
-    await navigator.clipboard.writeText(url);
-    return;
+    try {
+      await navigator.clipboard.writeText(url);
+      return;
+    } catch {
+      // Fall back to execCommand below when Clipboard API permission is denied
+    }
   }
 
   const input = document.createElement('input');
   input.value = url;
   input.setAttribute('readonly', '');
-  input.style.position = 'absolute';
-  input.style.left = '-9999px';
+  input.style.position = 'fixed';
+  input.style.opacity = '0';
   document.body.appendChild(input);
+  input.focus();
   input.select();
-  document.execCommand('copy');
+  input.setSelectionRange(0, url.length);
+  const copied = document.execCommand('copy');
   document.body.removeChild(input);
+  if (!copied) {
+    throw new Error('Clipboard copy failed');
+  }
 }
 
 export function initMediaPlayer(config) {
@@ -62,6 +70,19 @@ export function initMediaPlayer(config) {
   const copyFeedback = document.getElementById('copy-feedback');
   const seekButtons = document.querySelectorAll('.seek-btn');
 
+  const shareModal = document.getElementById('share-modal');
+  const btnShareClose = document.getElementById('btn-share-close');
+  const shareUrlInput = document.getElementById('share-url-input');
+  const btnModalCopy = document.getElementById('btn-modal-copy');
+  const iconModalCopy = document.getElementById('icon-modal-copy');
+  const textModalCopy = document.getElementById('text-modal-copy');
+  const shareModalFeedback = document.getElementById('share-modal-feedback');
+  const btnNativeShare = document.getElementById('btn-native-share');
+  const shareLinkWhatsapp = document.getElementById('share-link-whatsapp');
+  const shareLinkTelegram = document.getElementById('share-link-telegram');
+  const shareLinkX = document.getElementById('share-link-x');
+  const shareLinkFacebook = document.getElementById('share-link-facebook');
+
   if (!playerContainer || !progressTrack || !progressFill || !timeDisplay) {
     return;
   }
@@ -78,6 +99,8 @@ export function initMediaPlayer(config) {
     speedIndex: 0,
     demoTimer: null,
     feedbackTimer: null,
+    modalCopyTimer: null,
+    playerCopyTimer: null,
     hideControlsTimer: null,
   };
 
@@ -262,16 +285,137 @@ export function initMediaPlayer(config) {
     }, 2000);
   }
 
-  async function handleShare() {
+  function getSharePayload() {
+    const url = window.location.href;
+    const title = document.title || '4F: Día de la Dignidad Nacional';
+    const text = '4F: Día de la Dignidad Nacional — Reproductor y Escrito';
+    return { title, text, url };
+  }
+
+  function populateShareModal() {
+    const { title, url } = getSharePayload();
+    const encodedUrl = encodeURIComponent(url);
+    const encodedText = encodeURIComponent(`${title} — ${url}`);
+    const encodedTitle = encodeURIComponent(title);
+
+    if (shareUrlInput) {
+      shareUrlInput.value = url;
+    }
+    if (shareLinkWhatsapp) {
+      shareLinkWhatsapp.href = `https://wa.me/?text=${encodedText}`;
+    }
+    if (shareLinkTelegram) {
+      shareLinkTelegram.href = `https://t.me/share/url?url=${encodedUrl}&text=${encodedTitle}`;
+    }
+    if (shareLinkX) {
+      shareLinkX.href = `https://twitter.com/intent/tweet?text=${encodedTitle}&url=${encodedUrl}`;
+    }
+    if (shareLinkFacebook) {
+      shareLinkFacebook.href = `https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}`;
+    }
+    if (btnNativeShare) {
+      btnNativeShare.classList.toggle('hidden', typeof navigator.share !== 'function');
+    }
+  }
+
+  function openShareModal() {
+    if (!shareModal) return;
+    populateShareModal();
+    shareModal.classList.remove('hidden');
+    document.body.style.overflow = 'hidden';
+    btnModalCopy?.focus();
+  }
+
+  function closeShareModal() {
+    if (!shareModal || shareModal.classList.contains('hidden')) return;
+    shareModal.classList.add('hidden');
+    document.body.style.overflow = '';
+    btnShareTop?.focus();
+  }
+
+  async function triggerNativeShare() {
+    if (typeof navigator.share !== 'function') {
+      return false;
+    }
     try {
-      await copyShareUrl();
+      await navigator.share(getSharePayload());
+      return true;
+    } catch (error) {
+      if (error && error.name === 'AbortError') {
+        return true;
+      }
+      return false;
+    }
+  }
+
+  async function handleShareTop() {
+    const isCoarsePointer = window.matchMedia?.('(pointer: coarse)').matches;
+    if (isCoarsePointer) {
+      const handledNatively = await triggerNativeShare();
+      if (handledNatively) {
+        return;
+      }
+    }
+    openShareModal();
+  }
+
+  async function handleModalCopy() {
+    const { url } = getSharePayload();
+    try {
+      await copyShareUrl(url);
+      if (iconModalCopy) iconModalCopy.textContent = 'check';
+      if (textModalCopy) textModalCopy.textContent = 'Copiado';
+      if (shareModalFeedback) {
+        shareModalFeedback.textContent = 'Enlace copiado al portapapeles';
+        shareModalFeedback.classList.remove('hidden');
+      }
       showCopyFeedback('Enlace copiado');
+
+      if (state.modalCopyTimer) {
+        clearTimeout(state.modalCopyTimer);
+      }
+      state.modalCopyTimer = setTimeout(() => {
+        if (iconModalCopy) iconModalCopy.textContent = 'content_copy';
+        if (textModalCopy) textModalCopy.textContent = 'Copiar';
+        shareModalFeedback?.classList.add('hidden');
+      }, 2000);
     } catch {
-      showCopyFeedback('No se pudo copiar el enlace');
+      if (shareModalFeedback) {
+        shareModalFeedback.textContent = 'Selecciona y copia el enlace manualmente';
+        shareModalFeedback.classList.remove('hidden');
+      }
+      shareUrlInput?.focus();
+      shareUrlInput?.select();
+    }
+  }
+
+  async function handleCopyPlayerLink() {
+    const { url } = getSharePayload();
+    const playerCopyIcon = btnPlayerCopy?.querySelector('.material-symbols-outlined');
+    try {
+      await copyShareUrl(url);
+      showCopyFeedback('Enlace copiado');
+      if (playerCopyIcon) {
+        playerCopyIcon.textContent = 'check';
+        if (state.playerCopyTimer) {
+          clearTimeout(state.playerCopyTimer);
+        }
+        state.playerCopyTimer = setTimeout(() => {
+          playerCopyIcon.textContent = 'link';
+        }, 2000);
+      }
+    } catch {
+      openShareModal();
     }
   }
 
   function handleKeyboardShortcut(event) {
+    if (event.key === 'Escape' && shareModal && !shareModal.classList.contains('hidden')) {
+      event.preventDefault();
+      closeShareModal();
+      return;
+    }
+
     const targetTag = event.target?.tagName;
     if (targetTag === 'INPUT' || targetTag === 'TEXTAREA' || event.target?.isContentEditable) {
       return;
@@ -401,8 +545,19 @@ export function initMediaPlayer(config) {
   btnSpeed?.addEventListener('click', cycleSpeed);
   btnCC?.addEventListener('click', toggleCaptions);
   btnFullscreen?.addEventListener('click', toggleFullscreen);
-  btnShareTop?.addEventListener('click', handleShare);
-  btnPlayerCopy?.addEventListener('click', handleShare);
+  btnShareTop?.addEventListener('click', handleShareTop);
+  btnPlayerCopy?.addEventListener('click', handleCopyPlayerLink);
+  btnShareClose?.addEventListener('click', closeShareModal);
+  btnModalCopy?.addEventListener('click', handleModalCopy);
+  shareUrlInput?.addEventListener('click', () => shareUrlInput.select());
+  btnNativeShare?.addEventListener('click', async () => {
+    await triggerNativeShare();
+  });
+  shareModal?.addEventListener('click', (event) => {
+    if (event.target === shareModal) {
+      closeShareModal();
+    }
+  });
 
   btnReplayBottom?.addEventListener('click', () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });

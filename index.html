@@ -507,6 +507,127 @@
       </footer>
     </div>
 
+    <!-- Responsive Share Modal / Mobile Bottom Sheet -->
+    <div
+      id="share-modal"
+      class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-brand-black/60 p-0 sm:p-gutter-md"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="share-modal-title"
+    >
+      <div
+        id="share-modal-panel"
+        class="w-full sm:max-w-md bg-light-surface border border-light-outline-variant rounded-t-xl sm:rounded-lg p-gutter-lg flex flex-col gap-gutter-md shadow-xl"
+      >
+        <div class="flex items-start justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm uppercase text-light-primary">Compartir contenido</span>
+            <h2 id="share-modal-title" class="font-headline text-title-lg text-light-on-surface">
+              4F: Día de la Dignidad Nacional
+            </h2>
+          </div>
+          <button
+            id="btn-share-close"
+            type="button"
+            aria-label="Cerrar ventana de compartir"
+            class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container border border-light-outline-variant transition-colors duration-state-change"
+          >
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <!-- Social / Messaging Share Links -->
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <a
+            id="share-link-whatsapp"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center justify-center gap-2 px-3 py-2.5 rounded-DEFAULT bg-light-surface-container-low hover:bg-light-surface-container border border-light-outline-variant font-label text-label-lg text-light-on-surface transition-colors duration-state-change"
+          >
+            <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">chat</span>
+            <span>WhatsApp</span>
+          </a>
+
+          <a
+            id="share-link-telegram"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center justify-center gap-2 px-3 py-2.5 rounded-DEFAULT bg-light-surface-container-low hover:bg-light-surface-container border border-light-outline-variant font-label text-label-lg text-light-on-surface transition-colors duration-state-change"
+          >
+            <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">send</span>
+            <span>Telegram</span>
+          </a>
+
+          <a
+            id="share-link-x"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center justify-center gap-2 px-3 py-2.5 rounded-DEFAULT bg-light-surface-container-low hover:bg-light-surface-container border border-light-outline-variant font-label text-label-lg text-light-on-surface transition-colors duration-state-change"
+          >
+            <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">public</span>
+            <span>X / Twitter</span>
+          </a>
+
+          <a
+            id="share-link-facebook"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center justify-center gap-2 px-3 py-2.5 rounded-DEFAULT bg-light-surface-container-low hover:bg-light-surface-container border border-light-outline-variant font-label text-label-lg text-light-on-surface transition-colors duration-state-change"
+          >
+            <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">share</span>
+            <span>Facebook</span>
+          </a>
+        </div>
+
+        <!-- Copy Link Box -->
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="share-url-input" class="font-label text-label-sm text-light-on-surface-variant">
+            Enlace directo
+          </label>
+          <div class="flex items-center gap-gutter-sm">
+            <input
+              id="share-url-input"
+              type="text"
+              readonly
+              class="flex-1 min-w-0 rounded-DEFAULT border border-light-outline-variant bg-light-surface-container-low px-3 py-2 font-mono text-mono-sm text-light-on-surface focus:border-light-primary focus:ring-light-primary"
+            />
+            <button
+              id="btn-modal-copy"
+              type="button"
+              class="shrink-0 inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-DEFAULT bg-light-primary hover:bg-brand-red text-light-on-primary font-label text-label-lg transition-colors duration-state-change"
+            >
+              <span id="icon-modal-copy" class="material-symbols-outlined text-title-md" aria-hidden="true">
+                content_copy
+              </span>
+              <span id="text-modal-copy">Copiar</span>
+            </button>
+          </div>
+          <span
+            id="share-modal-feedback"
+            class="hidden font-label text-label-sm text-light-primary"
+            role="status"
+            aria-live="polite"
+          >
+            Enlace copiado al portapapeles
+          </span>
+        </div>
+
+        <!-- Native Browser Share Button (visible if navigator.share is supported) -->
+        <button
+          id="btn-native-share"
+          type="button"
+          class="hidden w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-DEFAULT bg-light-surface-container-low hover:bg-light-surface-container border border-light-outline-variant font-label text-label-lg text-light-on-surface transition-colors duration-state-change"
+        >
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">ios_share</span>
+          <span>Más opciones del dispositivo</span>
+        </button>
+      </div>
+    </div>
+
     <script type="module" src="/src/js/main.js"></script>
   </body>
 </html>
