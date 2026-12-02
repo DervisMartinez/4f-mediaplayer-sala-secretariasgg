@@ -16,7 +16,7 @@
     />
   </head>
   <body class="bg-light-background text-light-on-background font-body antialiased">
-    <div class="min-h-screen flex flex-col bg-light-surface">
+    <div id="top" class="min-h-screen flex flex-col bg-light-surface">
       <!-- Responsive Header (Compact on mobile, expanded on md+) -->
       <header class="w-full border-b border-light-outline-variant bg-light-surface">
         <div
@@ -60,9 +60,83 @@
         </div>
       </header>
 
+      <!-- Hero Landing Header: Background Photo Carousel + Title Only -->
+      <section
+        id="hero-section"
+        aria-label="Portada 4F: Día de la Dignidad Nacional"
+        class="relative w-full min-h-[260px] sm:min-h-[340px] md:min-h-[420px] bg-player-surface overflow-hidden flex items-center"
+      >
+        <!-- Carousel Slides -->
+        <div id="hero-carousel" class="absolute inset-0 w-full h-full">
+          <img
+            src="/images/carrusel/4frontal.jpg"
+            alt="Cuartel de la Montaña 4F, monumento histórico en Caracas"
+            class="hero-slide absolute inset-0 w-full h-full object-cover object-center opacity-100 transition-opacity duration-surface-enter"
+          />
+          <img
+            src="/images/carrusel/rebelion.jpg"
+            alt="Alocución televisiva del 4 de febrero de 1992"
+            class="hero-slide absolute inset-0 w-full h-full object-cover object-[center_20%] opacity-0 transition-opacity duration-surface-enter"
+          />
+          <img
+            src="/images/carrusel/images.jpg"
+            alt="Despliegue militar durante la jornada del 4 de febrero de 1992"
+            class="hero-slide absolute inset-0 w-full h-full object-cover object-center opacity-0 transition-opacity duration-surface-enter"
+          />
+          <img
+            src="/images/carrusel/73181-el-otro-hugo-chavez-25-anos-del-por-ahora-de-la-rebelion-civico-militar-del-4f.jpg"
+            alt="Hugo Chávez y oficiales tras la rebelión cívico-militar del 4F"
+            class="hero-slide absolute inset-0 w-full h-full object-cover object-[center_20%] opacity-0 transition-opacity duration-surface-enter"
+          />
+          <!-- Dark Left-to-Right Gradient Scrim -->
+          <div class="absolute inset-0 bg-gradient-to-r from-brand-black/95 via-brand-black/65 to-brand-black/25"></div>
+        </div>
+
+        <!-- Title Only -->
+        <div class="relative z-10 w-full max-w-5xl mx-auto px-gutter-md py-gutter-xl md:px-page-margin md:py-section">
+          <h1
+            data-design-text-token="display-lg"
+            class="font-display text-display-lg-mobile md:text-display-lg text-on-player-surface max-w-2xl text-balance"
+          >
+            4F: Día de la Dignidad Nacional.
+          </h1>
+        </div>
+
+        <!-- Carousel Dots -->
+        <div class="absolute bottom-gutter-md right-gutter-md md:right-page-margin z-10 flex items-center gap-gutter-sm">
+          <button
+            type="button"
+            data-slide="0"
+            aria-label="Foto 1"
+            aria-current="true"
+            class="hero-dot w-6 h-1.5 rounded-full bg-brand-red transition-all duration-state-change"
+          ></button>
+          <button
+            type="button"
+            data-slide="1"
+            aria-label="Foto 2"
+            aria-current="false"
+            class="hero-dot w-2.5 h-1.5 rounded-full bg-on-player-surface/50 hover:bg-on-player-surface transition-all duration-state-change"
+          ></button>
+          <button
+            type="button"
+            data-slide="2"
+            aria-label="Foto 3"
+            aria-current="false"
+            class="hero-dot w-2.5 h-1.5 rounded-full bg-on-player-surface/50 hover:bg-on-player-surface transition-all duration-state-change"
+          ></button>
+          <button
+            type="button"
+            data-slide="3"
+            aria-label="Foto 4"
+            aria-current="false"
+            class="hero-dot w-2.5 h-1.5 rounded-full bg-on-player-surface/50 hover:bg-on-player-surface transition-all duration-state-change"
+          ></button>
+        </div>
+      </section>
+
       <!-- Main Content: Edge-to-Edge Video on Mobile, Centered Editorial Container on Desktop -->
       <main
-        id="top"
         class="flex-1 w-full max-w-5xl mx-auto md:px-page-margin md:py-gutter-xl flex flex-col gap-gutter-lg md:gap-section"
       >
         <!-- Section 1: Responsive Video Player -->
@@ -325,7 +399,7 @@
               <span class="hidden md:inline">4 de febrero de 1992 · Escrito conmemorativo</span>
             </span>
 
-            <h1
+            <h2
               data-component-id="typography-display"
               data-component-type="typography"
               data-component-variant="display"
@@ -333,7 +407,7 @@
               class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface text-balance"
             >
               4F: Día de la Dignidad Nacional
-            </h1>
+            </h2>
           </header>
 
           <!-- Body Copy -->

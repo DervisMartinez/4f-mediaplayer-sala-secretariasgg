@@ -1,6 +1,7 @@
 import '../styles/main.css';
 import { MEDIA_CONFIG } from '../config/media.js';
 import { initMediaPlayer } from './player.js';
+import { initHeroCarousel } from './carousel.js';
 
 function applyConfiguredAssets() {
   const posterEl = document.getElementById('media-poster');
@@ -25,4 +26,5 @@ function applyConfiguredAssets() {
 }
 
 applyConfiguredAssets();
+initHeroCarousel();
 initMediaPlayer(MEDIA_CONFIG);

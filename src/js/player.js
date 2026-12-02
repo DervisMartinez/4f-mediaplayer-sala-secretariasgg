@@ -560,7 +560,7 @@ export function initMediaPlayer(config) {
   });
 
   btnReplayBottom?.addEventListener('click', () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    playerContainer.scrollIntoView({ behavior: 'smooth', block: 'start' });
     setTime(0);
     play();
   });

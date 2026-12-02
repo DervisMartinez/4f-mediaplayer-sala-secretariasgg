@@ -27,11 +27,13 @@ Este desarrollo forma parte de un trabajo institucional realizado para la **Secr
 ├── tailwind.config.js       # Tokens de diseño (colores, tipografía, espaciados)
 ├── public/
 │   ├── images/4F-LOGO.jpg   # Logo oficial y favicon
+│   ├── images/carrusel/     # Imágenes del carrusel hero de cabecera
 │   ├── images/secretaria.png # Logo institucional del pie de página
 │   ├── media/video-4f.mp4   # Video principal del reproductor
 │   └── subtitles/           # Carpeta para subtítulos WebVTT opcionales (.vtt)
 └── src/
     ├── config/media.js      # Configuración de fuentes multimedia y capítulos
+    ├── js/carousel.js       # Lógica del carrusel hero de portada
     ├── js/main.js           # Inicialización de la página
     ├── js/player.js         # Lógica del reproductor multimedia
     └── styles/main.css      # Estilos Tailwind y utilidades del reproductor
