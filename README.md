@@ -27,6 +27,7 @@ Este desarrollo forma parte de un trabajo institucional realizado para la **Secr
 ├── tailwind.config.js       # Tokens de diseño (colores, tipografía, espaciados)
 ├── public/
 │   ├── images/4F-LOGO.jpg   # Logo oficial y favicon
+│   ├── images/secretaria.png # Logo institucional del pie de página
 │   ├── media/video-4f.mp4   # Video principal del reproductor
 │   └── subtitles/           # Carpeta para subtítulos WebVTT opcionales (.vtt)
 └── src/

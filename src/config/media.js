@@ -3,7 +3,8 @@
  *
  * Los archivos locales se sirven desde `public/`:
  * - Video: `public/media/video-4f.mp4` -> '/media/video-4f.mp4'
- * - Logo: `public/images/4F-LOGO.jpg` -> '/images/4F-LOGO.jpg'
+ * - Logo 4F: `public/images/4F-LOGO.jpg` -> '/images/4F-LOGO.jpg'
+ * - Logo institucional (pie de página): `public/images/secretaria.png` -> '/images/secretaria.png'
  * - Subtítulos opcionales (.vtt): `public/subtitles/` -> '/subtitles/archivo.vtt'
  */
 export const MEDIA_CONFIG = {
@@ -12,6 +13,7 @@ export const MEDIA_CONFIG = {
   posterSrc:
     'https://lh3.googleusercontent.com/aida/ALJJyrCwOqVKBDKoOCTGqEfEA0Lb1-HeF46k8UTYMpnvUTubPJivZdeKViEkaoAyNSWaigUWDY0JhWLCSc6N6bREwFUs4F57FpWMziAFuLUIkFKq8Qht4zkuVhtPXFrP_Y1WGtIrZ2dUNyOkvAkv7lRmpnxXrgKe7z_vZ567sd19iBC8xZ_RlYFpdQJ6WLKjZ84cSL2OwuCOxq-9vcGee-IJcGGxeGr-Xt7Nbvcm1GulW-MMonskJ7s5_TJ38w',
   emblemSrc: '/images/4F-LOGO.jpg',
+  footerLogoSrc: '/images/secretaria.png',
   fallbackDurationSeconds: 92, // 01:32 (duración real de video-4f.mp4)
   initialTimeSeconds: 0,
   skipSeconds: 10,
