@@ -64,7 +64,7 @@
       <section
         id="hero-section"
         aria-label="Portada 4F: Día de la Dignidad Nacional"
-        class="relative w-full min-h-[260px] sm:min-h-[340px] md:min-h-[420px] bg-player-surface overflow-hidden flex items-center"
+        class="relative w-full min-h-[260px] sm:min-h-[340px] md:min-h-[420px] bg-player-surface overflow-hidden flex items-center border-b border-on-player-surface/10 md:border-b-0"
       >
         <!-- Carousel Slides -->
         <div id="hero-carousel" class="absolute inset-0 w-full h-full">
@@ -89,48 +89,52 @@
             class="hero-slide absolute inset-0 w-full h-full object-cover object-[center_20%] opacity-0 transition-opacity duration-surface-enter"
           />
           <!-- Dark Left-to-Right Gradient Scrim -->
-          <div class="absolute inset-0 bg-gradient-to-r from-brand-black/95 via-brand-black/65 to-brand-black/25"></div>
+          <div
+            class="absolute inset-0 bg-gradient-to-r from-brand-black/95 via-brand-black/65 to-brand-black/30 md:to-brand-black/25"
+          ></div>
         </div>
 
         <!-- Title Only -->
         <div class="relative z-10 w-full max-w-5xl mx-auto px-gutter-md py-gutter-xl md:px-page-margin md:py-section">
           <h1
             data-design-text-token="display-lg"
-            class="font-display text-display-lg-mobile md:text-display-lg text-on-player-surface max-w-2xl text-balance"
+            class="font-display text-display-lg-mobile md:text-display-lg text-on-player-surface md:max-w-2xl text-balance"
           >
             4F: Día de la Dignidad Nacional.
           </h1>
         </div>
 
         <!-- Carousel Dots -->
-        <div class="absolute bottom-gutter-md right-gutter-md md:right-page-margin z-10 flex items-center gap-gutter-sm">
+        <div
+          class="absolute bottom-gutter-sm right-gutter-md md:bottom-gutter-md md:right-page-margin z-10 flex items-center gap-gutter-xs md:gap-gutter-sm"
+        >
           <button
             type="button"
             data-slide="0"
             aria-label="Foto 1"
             aria-current="true"
-            class="hero-dot w-6 h-1.5 rounded-full bg-brand-red transition-all duration-state-change"
+            class="hero-dot w-5 md:w-6 h-1.5 rounded-full bg-brand-red transition-all duration-state-change"
           ></button>
           <button
             type="button"
             data-slide="1"
             aria-label="Foto 2"
             aria-current="false"
-            class="hero-dot w-2.5 h-1.5 rounded-full bg-on-player-surface/50 hover:bg-on-player-surface transition-all duration-state-change"
+            class="hero-dot w-2 md:w-2.5 h-1.5 rounded-full bg-on-player-surface/50 hover:bg-on-player-surface transition-all duration-state-change"
           ></button>
           <button
             type="button"
             data-slide="2"
             aria-label="Foto 3"
             aria-current="false"
-            class="hero-dot w-2.5 h-1.5 rounded-full bg-on-player-surface/50 hover:bg-on-player-surface transition-all duration-state-change"
+            class="hero-dot w-2 md:w-2.5 h-1.5 rounded-full bg-on-player-surface/50 hover:bg-on-player-surface transition-all duration-state-change"
           ></button>
           <button
             type="button"
             data-slide="3"
             aria-label="Foto 4"
             aria-current="false"
-            class="hero-dot w-2.5 h-1.5 rounded-full bg-on-player-surface/50 hover:bg-on-player-surface transition-all duration-state-change"
+            class="hero-dot w-2 md:w-2.5 h-1.5 rounded-full bg-on-player-surface/50 hover:bg-on-player-surface transition-all duration-state-change"
           ></button>
         </div>
       </section>
@@ -140,7 +144,7 @@
         class="flex-1 w-full max-w-5xl mx-auto md:px-page-margin md:py-gutter-xl flex flex-col gap-gutter-lg md:gap-section"
       >
         <!-- Section 1: Responsive Video Player -->
-        <section aria-label="Reproductor de video" class="flex flex-col gap-gutter-md">
+        <section aria-label="Reproductor de video" class="flex flex-col gap-gutter-lg md:gap-gutter-md">
           <div
             id="player-container"
             class="relative w-full aspect-video bg-player-surface md:rounded-lg overflow-hidden border-b md:border border-light-outline-variant group"

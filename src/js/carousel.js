@@ -28,10 +28,13 @@ export function initHeroCarousel(intervalMs = 5000) {
     dots.forEach((dot, i) => {
       const isActive = i === activeSlide;
       dot.setAttribute('aria-current', String(isActive));
-      dot.classList.toggle('w-6', isActive);
+      dot.classList.toggle('w-5', isActive);
+      dot.classList.toggle('md:w-6', isActive);
       dot.classList.toggle('bg-brand-red', isActive);
-      dot.classList.toggle('w-2.5', !isActive);
+      dot.classList.toggle('w-2', !isActive);
+      dot.classList.toggle('md:w-2.5', !isActive);
       dot.classList.toggle('bg-on-player-surface/50', !isActive);
+      dot.classList.toggle('hover:bg-on-player-surface', !isActive);
     });
   }
 
