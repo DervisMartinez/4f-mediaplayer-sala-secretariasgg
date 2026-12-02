@@ -3,6 +3,8 @@
  */
 export function initHeroCarousel(intervalMs = 5000) {
   const section = document.getElementById('hero-section');
+  const scrollBtn = document.getElementById('btn-hero-scroll');
+  const videoSection = document.getElementById('video-section');
   const slides = document.querySelectorAll('.hero-slide');
   const dots = document.querySelectorAll('.hero-dot');
 
@@ -13,6 +15,7 @@ export function initHeroCarousel(intervalMs = 5000) {
   let activeSlide = 0;
   let timer = null;
   let touchStartX = null;
+  let touchStartY = null;
 
   const prefersReducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 
@@ -63,12 +66,20 @@ export function initHeroCarousel(intervalMs = 5000) {
     });
   });
 
-  // Touch swipe support on mobile
+  if (scrollBtn && videoSection) {
+    scrollBtn.addEventListener('click', (event) => {
+      event.preventDefault();
+      videoSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  }
+
+  // Touch swipe support on mobile (ignore vertical scroll gestures)
   if (section) {
     section.addEventListener(
       'touchstart',
       (event) => {
         touchStartX = event.changedTouches[0]?.clientX ?? null;
+        touchStartY = event.changedTouches[0]?.clientY ?? null;
       },
       { passive: true },
     );
@@ -76,12 +87,15 @@ export function initHeroCarousel(intervalMs = 5000) {
     section.addEventListener(
       'touchend',
       (event) => {
-        if (touchStartX === null) return;
+        if (touchStartX === null || touchStartY === null) return;
         const touchEndX = event.changedTouches[0]?.clientX ?? touchStartX;
+        const touchEndY = event.changedTouches[0]?.clientY ?? touchStartY;
         const deltaX = touchEndX - touchStartX;
+        const deltaY = touchEndY - touchStartY;
         touchStartX = null;
+        touchStartY = null;
 
-        if (Math.abs(deltaX) > 40) {
+        if (Math.abs(deltaX) > 40 && Math.abs(deltaX) > Math.abs(deltaY) * 1.2) {
           setSlide(deltaX < 0 ? activeSlide + 1 : activeSlide - 1);
           startAutoAdvance();
         }

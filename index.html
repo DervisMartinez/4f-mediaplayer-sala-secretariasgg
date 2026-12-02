@@ -64,7 +64,7 @@
       <section
         id="hero-section"
         aria-label="Portada 4F: Día de la Dignidad Nacional"
-        class="relative w-full min-h-[260px] sm:min-h-[340px] md:min-h-[420px] bg-player-surface overflow-hidden flex items-center border-b border-on-player-surface/10 md:border-b-0"
+        class="relative w-full hero-mobile-full md:min-h-[420px] bg-player-surface overflow-hidden flex items-end md:items-center border-b border-on-player-surface/10 md:border-b-0"
       >
         <!-- Carousel Slides -->
         <div id="hero-carousel" class="absolute inset-0 w-full h-full">
@@ -88,14 +88,16 @@
             alt="Hugo Chávez y oficiales tras la rebelión cívico-militar del 4F"
             class="hero-slide absolute inset-0 w-full h-full object-cover object-[center_20%] opacity-0 transition-opacity duration-surface-enter"
           />
-          <!-- Dark Left-to-Right Gradient Scrim -->
+          <!-- Dark Gradient Scrim (bottom-up on mobile, left-to-right on desktop) -->
           <div
-            class="absolute inset-0 bg-gradient-to-r from-brand-black/95 via-brand-black/65 to-brand-black/30 md:to-brand-black/25"
+            class="absolute inset-0 bg-gradient-to-t from-brand-black/95 via-brand-black/50 to-brand-black/25 md:bg-gradient-to-r md:from-brand-black/95 md:via-brand-black/65 md:to-brand-black/25"
           ></div>
         </div>
 
         <!-- Title Only -->
-        <div class="relative z-10 w-full max-w-5xl mx-auto px-gutter-md py-gutter-xl md:px-page-margin md:py-section">
+        <div
+          class="relative z-10 w-full max-w-5xl mx-auto px-gutter-md pb-16 pt-gutter-xl md:px-page-margin md:py-section"
+        >
           <h1
             data-design-text-token="display-lg"
             class="font-display text-display-lg-mobile md:text-display-lg text-on-player-surface md:max-w-2xl text-balance"
@@ -104,9 +106,22 @@
           </h1>
         </div>
 
+        <!-- Mobile Scroll Hint -->
+        <a
+          id="btn-hero-scroll"
+          href="#video-section"
+          aria-label="Desplazar al reproductor de video"
+          class="md:hidden absolute bottom-gutter-md left-gutter-md z-10 inline-flex items-center gap-1.5 text-on-player-surface/90 hover:text-on-player-surface font-label text-label-sm transition-colors duration-state-change"
+        >
+          <span class="material-symbols-outlined text-title-md motion-safe:animate-bounce" aria-hidden="true">
+            keyboard_arrow_down
+          </span>
+          <span>Ver video</span>
+        </a>
+
         <!-- Carousel Dots -->
         <div
-          class="absolute bottom-gutter-sm right-gutter-md md:bottom-gutter-md md:right-page-margin z-10 flex items-center gap-gutter-xs md:gap-gutter-sm"
+          class="absolute bottom-gutter-md right-gutter-md md:bottom-gutter-md md:right-page-margin z-10 flex items-center gap-gutter-xs md:gap-gutter-sm"
         >
           <button
             type="button"
@@ -144,7 +159,7 @@
         class="flex-1 w-full max-w-5xl mx-auto md:px-page-margin md:py-gutter-xl flex flex-col gap-gutter-lg md:gap-section"
       >
         <!-- Section 1: Responsive Video Player -->
-        <section aria-label="Reproductor de video" class="flex flex-col gap-gutter-lg md:gap-gutter-md">
+        <section id="video-section" aria-label="Reproductor de video" class="flex flex-col gap-gutter-lg md:gap-gutter-md">
           <div
             id="player-container"
             class="relative w-full aspect-video bg-player-surface md:rounded-lg overflow-hidden border-b md:border border-light-outline-variant group"
